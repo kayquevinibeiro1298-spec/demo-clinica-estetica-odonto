@@ -154,6 +154,94 @@ function initAnimations() {
   animate('.aura-2', { x: [0, 70, -30, 0], y: [0, -40, 30, 0], scale: [1, 0.92, 1.1, 1], duration: 22000, loop: true, ease: 'inOutSine' });
   animate('.aura-3', { x: [0, 40, -40, 0], y: [0, -30, 20, 0], opacity: [0.4, 0.8, 0.4], duration: 14000, loop: true, ease: 'inOutSine' });
 
+  // Fundo cinematográfico do Hero: Ken Burns lento + véus de luz + poeira dourada
+  const bgImg = document.getElementById('hero-bg-img');
+  if (bgImg) {
+    animate(bgImg, {
+      scale: [1.06, 1.18],
+      x: ['0%', '-2.5%'],
+      y: ['0%', '1.5%'],
+      duration: 26000,
+      loop: true,
+      alternate: true,
+      ease: 'inOutSine',
+    });
+  }
+  animate('.beam-1', { x: ['-30%', '120%'], opacity: [0, 0.9, 0.9, 0], duration: 16000, loop: true, ease: 'inOutSine' });
+  animate('.beam-2', { x: ['140%', '-60%'], opacity: [0, 0.7, 0.7, 0], duration: 21000, loop: true, ease: 'inOutSine', delay: 2500 });
+  animate('.beam-3', { x: ['-20%', '60%'], opacity: [0.2, 0.85, 0.2], duration: 18000, loop: true, alternate: true, ease: 'inOutSine' });
+
+  const dustBox = document.getElementById('hero-dust');
+  if (dustBox) {
+    const count = isDesktop() ? 34 : 20;
+    const frag = document.createDocumentFragment();
+    const particles = [];
+    for (let i = 0; i < count; i++) {
+      const d = document.createElement('span');
+      const bokeh = i % 6 === 0;
+      d.className = 'dust' + (bokeh ? ' is-bokeh' : '');
+      const size = bokeh ? 14 + Math.random() * 22 : 2 + Math.random() * 3.5;
+      d.style.width = size + 'px';
+      d.style.height = size + 'px';
+      d.style.left = (Math.random() * 100) + '%';
+      d.style.top = (Math.random() * 100) + '%';
+      frag.appendChild(d);
+      particles.push(d);
+    }
+    dustBox.appendChild(frag);
+    particles.forEach((d, i) => {
+      const driftX = (Math.random() - 0.5) * 80;
+      const rise = 60 + Math.random() * 140;
+      animate(d, {
+        y: [rise * 0.4, -rise],
+        x: [0, driftX],
+        opacity: [0, 0.35 + Math.random() * 0.55, 0],
+        scale: [0.6, 1.15, 0.7],
+        duration: 9000 + Math.random() * 9000,
+        delay: Math.random() * 6000,
+        loop: true,
+        ease: 'inOutSine',
+      });
+    });
+  }
+
+  // Malha de linhas orgânicas: desenho suave na entrada + deriva lenta contínua
+  const meshPaths = $$('.hero-mesh path');
+  if (meshPaths.length) {
+    try {
+      const md = createDrawable(meshPaths);
+      utils.set(md, { draw: '0 0' });
+      animate(md, { draw: ['0 0', '0 1'], duration: 3200, delay: stagger(180), ease: 'inOutQuart' });
+    } catch (e) { /* mantém linhas visíveis */ }
+    animate('.hero-mesh .mesh-lines', { x: [0, -26], y: [0, 10], duration: 14000, loop: true, alternate: true, ease: 'inOutSine' });
+    animate('.hero-mesh .mesh-arcs', { opacity: [0.6, 1], duration: 7000, loop: true, alternate: true, ease: 'inOutSine' });
+  }
+
+  // Parallax do fundo no scroll
+  animate('.hero-bg-parallax', { y: ['0%', '12%'], ease: 'linear', autoplay: onScroll({ target: '.hero', enter: 'top top', leave: 'bottom top', sync: 0.4 }) });
+  animate('.hero-dust', { y: ['0%', '-8%'], ease: 'linear', autoplay: onScroll({ target: '.hero', enter: 'top top', leave: 'bottom top', sync: 0.4 }) });
+
+  // Parallax sutil do fundo com o mouse (desktop)
+  if (finePointer) {
+    const heroSection = document.querySelector('.hero');
+    const bgPar = document.getElementById('hero-bg-parallax');
+    const dust = document.getElementById('hero-dust');
+    if (heroSection && bgPar) {
+      let raf = 0, tx = 0, ty = 0;
+      heroSection.addEventListener('pointermove', (e) => {
+        const r = heroSection.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width - 0.5);
+        ty = ((e.clientY - r.top) / r.height - 0.5);
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          animate(bgPar, { x: tx * -22, y: ty * -14, duration: 900, ease: 'outQuad', composition: 'blend' });
+          if (dust) animate(dust, { x: tx * 18, duration: 1100, ease: 'outQuad', composition: 'blend' });
+        });
+      });
+    }
+  }
+
   // Cards flutuantes
   animate('.float-card-a', { y: [0, -10], duration: 3200, loop: true, alternate: true, ease: 'inOutSine', delay: 2600 });
   animate('.float-card-b', { y: [0, 12], duration: 3800, loop: true, alternate: true, ease: 'inOutSine', delay: 2800 });

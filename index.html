@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/retrato.webp">
+  <link rel="preload" as="image" href="assets/hero-bg.webp" type="image/webp">
   <link rel="modulepreload" href="assets/vendor/anime.esm.min.js">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.replace('no-js','js');</script>
@@ -58,6 +59,34 @@
   <main id="conteudo">
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-bg-parallax" id="hero-bg-parallax">
+          <picture>
+            <img class="hero-bg-img" id="hero-bg-img" src="assets/hero-bg.webp" width="1280" height="720" alt="" decoding="async" fetchpriority="low">
+          </picture>
+        </div>
+        <div class="hero-bg-shade"></div>
+        <div class="hero-beams">
+          <span class="beam beam-1"></span>
+          <span class="beam beam-2"></span>
+          <span class="beam beam-3"></span>
+        </div>
+        <svg class="hero-mesh" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+          <g class="mesh-lines" stroke="#E6CF9F" stroke-width="1">
+            <path d="M-40 760C220 640 380 820 640 700S1080 520 1500 640"/>
+            <path d="M-40 820C240 700 420 880 700 760S1120 580 1500 700"/>
+            <path d="M-40 880C260 760 460 940 760 820S1160 640 1500 760"/>
+            <path d="M900 -40C980 200 1240 260 1500 220"/>
+            <path d="M980 -40C1060 220 1300 320 1500 300"/>
+            <path d="M1060 -40C1140 240 1360 380 1500 380"/>
+          </g>
+          <g class="mesh-arcs" stroke="#D9C29A" stroke-width="1">
+            <path d="M1180 900V520a170 170 0 0 1 340 0v380"/>
+            <path d="M1230 900V540a120 120 0 0 1 240 0v360"/>
+          </g>
+        </svg>
+        <div class="hero-dust" id="hero-dust"></div>
+      </div>
       <div class="hero-aura" aria-hidden="true">
         <span class="aura aura-1"></span>
         <span class="aura aura-2"></span>
@@ -97,11 +126,14 @@
         </div>
 
         <div class="hero-media">
+          <div class="hero-portrait">
           <div class="hero-arch-outline" aria-hidden="true"></div>
           <figure class="hero-frame">
             <img src="assets/retrato.webp" width="1000" height="1500" alt="Retrato editorial de mulher com pele bem cuidada, imagem ilustrativa" fetchpriority="high">
             <span class="hero-frame-shade" aria-hidden="true"></span>
           </figure>
+          </div>
+          <div class="hero-cards">
           <div class="float-card float-card-a glass" aria-hidden="false">
             <span class="float-kicker">Primeiro passo</span>
             <span class="float-text">Avaliação para entender o que faz sentido para o seu caso</span>
@@ -111,6 +143,7 @@
               <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
             </span>
             <span class="float-stack"><span class="float-kicker">Duas especialidades</span><span class="float-text">Rosto e sorriso no mesmo plano</span></span>
+          </div>
           </div>
           <span class="hero-vert" aria-hidden="true">Lumière · Maringá</span>
         </div>

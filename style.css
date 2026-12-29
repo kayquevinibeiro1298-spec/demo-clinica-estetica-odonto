@@ -622,3 +622,89 @@ em { font-style: italic; font-weight: 400; color: var(--gold-dark); }
   .wa-float { transition: opacity .45s ease, transform .45s var(--ease), visibility .45s; }
   .js .wa-float.is-away { opacity: 0 !important; transform: scale(.6) translateY(12px); visibility: hidden; pointer-events: none; }
 }
+
+/* ===== Hero v2: fundo cinematográfico full screen + cards sem cobrir o rosto ===== */
+.hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: #1a1411; }
+.hero-bg-parallax { position: absolute; inset: -4%; will-change: transform; }
+.hero-bg picture { display: block; width: 100%; height: 100%; }
+.hero-bg-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%;
+  transform: scale(1.06); transform-origin: 60% 50%; will-change: transform;
+  filter: saturate(1.08) brightness(1.02) contrast(1.04);
+}
+.hero-bg-shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(20,15,12,.86) 0%, rgba(20,15,12,.72) 34%, rgba(22,16,12,.34) 62%, rgba(20,15,12,.30) 100%),
+    linear-gradient(180deg, rgba(16,12,10,.42) 0%, rgba(16,12,10,.06) 30%, rgba(16,12,10,.10) 62%, rgba(18,14,12,.78) 100%),
+    radial-gradient(70% 60% at 78% 42%, rgba(214,170,104,.16), transparent 70%);
+}
+.hero-beams { position: absolute; inset: -20%; }
+.beam {
+  position: absolute; top: -30%; height: 170%; width: 26%;
+  background: linear-gradient(90deg, transparent, rgba(241,220,178,.16) 45%, rgba(255,238,204,.26) 50%, rgba(241,220,178,.14) 56%, transparent);
+  transform: rotate(18deg); filter: blur(14px); mix-blend-mode: screen; will-change: transform, opacity;
+}
+.beam-1 { left: 4%; }
+.beam-2 { left: 40%; width: 18%; opacity: .8; }
+.beam-3 { left: 70%; width: 32%; opacity: .9; }
+.hero-mesh { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; will-change: transform; }
+.hero-mesh .mesh-lines path { opacity: .38; }
+.hero-mesh .mesh-arcs path { opacity: .32; }
+.hero-dust { position: absolute; inset: 0; }
+.dust {
+  position: absolute; left: 0; top: 0; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,240,210,.95) 0%, rgba(230,196,136,.55) 40%, rgba(230,196,136,0) 72%);
+  will-change: transform, opacity;
+}
+.dust.is-bokeh { filter: blur(2px); background: radial-gradient(circle, rgba(240,210,160,.55) 0%, rgba(214,170,104,.25) 45%, rgba(214,170,104,0) 72%); }
+.hero-aura, .hero-grain { z-index: 0; }
+.hero-aura { opacity: .55; }
+.hero-grain { z-index: 1; opacity: .06; }
+.hero-grid { z-index: 2; }
+.scroll-cue { z-index: 3; }
+
+.hero-portrait { position: relative; }
+.hero-cards { display: contents; }
+
+/* Celular e tablet: os dois cards ficam numa grade limpa ABAIXO do arco, nunca sobre o rosto */
+@media (max-width: 1023px) {
+  .hero-media { width: min(100%, 440px); padding: 0 0 8px; }
+  .hero-portrait { padding: 14px 10px 0; }
+  .hero-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; position: relative; z-index: 3; }
+  .hero-cards .float-card {
+    position: relative; left: auto; right: auto; top: auto; bottom: auto;
+    max-width: none; padding: 12px 13px;
+  }
+  .hero-cards .float-card-b { align-items: flex-start; gap: 8px; }
+  .hero-cards .float-ico { width: 28px; height: 28px; margin-top: 2px; }
+  .hero-cards .float-ico svg { width: 15px; height: 15px; }
+  .hero-cards .float-text { font-size: 1rem; }
+  .hero-cards .glass { background: linear-gradient(135deg, rgba(40,30,24,.62), rgba(30,23,19,.48)); }
+  .hero-bg-img { object-position: 64% 50%; }
+  .hero-bg-shade {
+    background:
+      linear-gradient(180deg, rgba(16,12,10,.70) 0%, rgba(18,13,10,.50) 38%, rgba(18,13,10,.34) 62%, rgba(18,14,12,.80) 100%),
+      linear-gradient(90deg, rgba(18,13,10,.42) 0%, rgba(18,13,10,.10) 60%, rgba(18,13,10,.22) 100%),
+      radial-gradient(90% 50% at 70% 70%, rgba(214,170,104,.18), transparent 70%);
+  }
+  .beam { width: 42%; }
+  .beam-2 { width: 30%; }
+  .beam-3 { width: 46%; }
+}
+@media (max-width: 380px) {
+  .hero-cards { gap: 8px; }
+  .hero-cards .float-card { padding: 11px 10px; }
+  .hero-cards .float-card-b .float-ico { display: none; }
+  .hero-cards .float-text { font-size: .96rem; }
+}
+
+/* Desktop: card B fica na borda direita, sobre o cabelo/contorno, longe dos olhos */
+@media (min-width: 1024px) {
+  .float-card-b { right: -104px; top: auto; bottom: 24%; }
+  .float-card-a { left: -56px; bottom: -6px; }
+  .hero-media { padding-right: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-img, .beam, .dust, .hero-mesh { transform: none !important; }
+}
